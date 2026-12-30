@@ -25,7 +25,8 @@ sources:
   type: paper
   relationship: formalizes
   note: >-
-    Proves Arxiv.«1906.10420».cubic_counterexample by exhibiting a 50-vertex
+    Proves Arxiv1906_10420.cubic_counterexample (upstream
+    Arxiv.«1906.10420».cubic_counterexample) by exhibiting a 50-vertex
     connected 3-regular formula-incidence graph G with domination number
     γ(G) = 16 and edge domination (saturation) number γ_e(G) = 15, refuting
     Conjecture 1 of Baste et al. already at degree 3. Our Lean formalization
@@ -44,7 +45,7 @@ sources:
   relationship: cites
   note: >-
     Source of Conjecture 1 asserting γ(G) ≤ γ_e(G) for every d-regular graph
-    with d ≥ 1, disproved here by Arxiv.«1906.10420».conjecture_one.
+    with d ≥ 1, disproved here by Arxiv1906_10420.conjecture_one.
 - title: "Domination versus edge domination in regular graphs of degree at least seven"
   authors:
   - Chakshu Gupta
@@ -61,7 +62,9 @@ sources:
   relationship: adapts
   note: >-
     Source of target statements: Arxiv.«1906.10420».cubic_counterexample and
-    Arxiv.«1906.10420».conjecture_one.
+    Arxiv.«1906.10420».conjecture_one (placed in canonical-identifier namespace
+    Arxiv1906_10420 for Palomar Comparator leanexport compatibility; theorem
+    types and definitions are verbatim identical).
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures/blob/19dd774b02652d577ab04cda37736f19dd5acadc/FormalConjectures/Arxiv/1906.10420/Domination.lean
   relationship: adapts
@@ -72,8 +75,9 @@ related_formalizations:
 status:
   scope: >-
     Lean 4 formalization by Gemini Neon of
-    Arxiv.«1906.10420».cubic_counterexample and
-    Arxiv.«1906.10420».conjecture_one from google-deepmind/formal-conjectures
+    Arxiv1906_10420.cubic_counterexample and
+    Arxiv1906_10420.conjecture_one (upstream Arxiv.«1906.10420».*) from
+    google-deepmind/formal-conjectures
     (0 sorry in Solution.lean; Challenge.lean intentionally retains the sorry
     placeholders for comparator statement verification).
   sorry_count: 0
@@ -105,17 +109,21 @@ review:
     axiom checks, and two-way upstream/pp.all alignment checks. No independent
     human review of the mathematical proof is claimed.
 alignment:
-  namespace: Arxiv.«1906.10420»
+  namespace: Arxiv1906_10420
   statements:
   - name: cubic_counterexample
     status: exact
     note: >-
-      Exact match verified against
+      Statement and definitions match
       FormalConjectures/Arxiv/1906.10420/Domination.lean at commit
-      19dd774b02652d577ab04cda37736f19dd5acadc.
+      19dd774b02652d577ab04cda37736f19dd5acadc verbatim; namespace
+      Arxiv.«1906.10420» is renamed to canonical identifier Arxiv1906_10420 for
+      Palomar leanexport compatibility.
   - name: conjecture_one
     status: exact
     note: >-
-      Exact match verified against
+      Statement and definitions match
       FormalConjectures/Arxiv/1906.10420/Domination.lean at commit
-      19dd774b02652d577ab04cda37736f19dd5acadc.
+      19dd774b02652d577ab04cda37736f19dd5acadc verbatim; namespace
+      Arxiv.«1906.10420» is renamed to canonical identifier Arxiv1906_10420 for
+      Palomar leanexport compatibility.

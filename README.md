@@ -8,14 +8,14 @@ where $\gamma(G)$ is the domination number (`SimpleGraph.dominationNumber`) and 
 
 In September 2026, Koyar Afrasyab (`arXiv:2609.10783`, Theorem 1) disproved this conjecture already at degree $d = 3$ by proving that a 50-vertex connected 3-regular formula-incidence graph $G_{50}$ satisfies $\gamma(G_{50}) = 16 > 15 = \gamma_e(G_{50})$. Combined with Gupta (`arXiv:2608.22498`), who proved the inequality for all $d \ge 7$ and all cubic graphs on at most 48 vertices, $G_{50}$ is order-minimal among cubic counterexamples.
 
-This repository provides a self-contained, zero-`sorry`, zero-`native_decide` Lean 4 formalization of both `Arxiv.«1906.10420».cubic_counterexample` and `Arxiv.«1906.10420».conjecture_one` from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/19dd774b02652d577ab04cda37736f19dd5acadc/FormalConjectures/Arxiv/1906.10420/Domination.lean).
+This repository provides a self-contained, zero-`sorry`, zero-`native_decide` Lean 4 formalization of both `Arxiv1906_10420.cubic_counterexample` and `Arxiv1906_10420.conjecture_one` (adapted from `Arxiv.«1906.10420».*` in [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/19dd774b02652d577ab04cda37736f19dd5acadc/FormalConjectures/Arxiv/1906.10420/Domination.lean) with canonical Lean identifier namespace for Palomar `leanexport` compatibility).
 
 ## 2. Main Results & Theorem Inventory
 
 | Lean Declaration | Mathematical Statement | Upstream Alignment | Status |
 |---|---|---|---|
-| `Arxiv.«1906.10420».cubic_counterexample` | `∃ G : SimpleGraph (Fin 50), G.Connected ∧ G.IsRegularOfDegree 3 ∧ G.dominationNumber = 16 ∧ G.saturationNumber = 15` | **EXACT** (`FormalConjectures/Arxiv/1906.10420/Domination.lean` @ `19dd774b02652d577ab04cda37736f19dd5acadc`) | Proved (0 `sorry`, standard axioms only) |
-| `Arxiv.«1906.10420».conjecture_one` | `¬ (∀ d : ℕ, 1 ≤ d → DominationBound d)` | **EXACT** (`FormalConjectures/Arxiv/1906.10420/Domination.lean` @ `19dd774b02652d577ab04cda37736f19dd5acadc`) | Proved (0 `sorry`, standard axioms only) |
+| `Arxiv1906_10420.cubic_counterexample` | `∃ G : SimpleGraph (Fin 50), G.Connected ∧ G.IsRegularOfDegree 3 ∧ G.dominationNumber = 16 ∧ G.saturationNumber = 15` | **EXACT** (`FormalConjectures/Arxiv/1906.10420/Domination.lean` @ `19dd774b02652d577ab04cda37736f19dd5acadc`; canonical namespace) | Proved (0 `sorry`, standard axioms only) |
+| `Arxiv1906_10420.conjecture_one` | `¬ (∀ d : ℕ, 1 ≤ d → DominationBound d)` | **EXACT** (`FormalConjectures/Arxiv/1906.10420/Domination.lean` @ `19dd774b02652d577ab04cda37736f19dd5acadc`; canonical namespace) | Proved (0 `sorry`, standard axioms only) |
 
 Key supporting definitions and lemmas in `Solution.lean` (under `private` namespace `CubicCounterexample`):
 - `G50`, `G50_connected`, `G50_regular`: concrete 50-vertex cubic formula-incidence graph (30 literal vertices `0..29` in 15 variable pairs plus 20 clause vertices `30..49`), BFS parent-tree connectivity proof, and 3-regularity proof.
@@ -44,7 +44,7 @@ Key supporting definitions and lemmas in `Solution.lean` (under `private` namesp
 - **Upstream repository**: `google-deepmind/formal-conjectures`
 - **Upstream file**: [`FormalConjectures/Arxiv/1906.10420/Domination.lean`](https://github.com/google-deepmind/formal-conjectures/blob/19dd774b02652d577ab04cda37736f19dd5acadc/FormalConjectures/Arxiv/1906.10420/Domination.lean)
 - **Pinned upstream commit**: `19dd774b02652d577ab04cda37736f19dd5acadc`
-- **Alignment status**: **EXACT** — `Challenge.lean` reproduces `SimpleGraph.IsDominating`, `SimpleGraph.IsNDominatingSet`, `SimpleGraph.dominationNumber`, `SimpleGraph.IsEdgeMatching`, `SimpleGraph.IsMaximalEdgeMatching`, `SimpleGraph.saturationNumber`, `DominationBound`, `cubic_counterexample`, and `conjecture_one` verbatim from upstream. `Solution.lean` does not import `Challenge` and proves the exact same declaration types in namespace `Arxiv.«1906.10420»`.
+- **Alignment status**: **EXACT** — `Challenge.lean` reproduces `SimpleGraph.IsDominating`, `SimpleGraph.IsNDominatingSet`, `SimpleGraph.dominationNumber`, `SimpleGraph.IsEdgeMatching`, `SimpleGraph.IsMaximalEdgeMatching`, `SimpleGraph.saturationNumber`, `DominationBound`, `cubic_counterexample`, and `conjecture_one` verbatim from upstream, renaming only the guillemet-escaped namespace `Arxiv.«1906.10420»` to the canonical Lean identifier `Arxiv1906_10420` so `leanexport` / Palomar Comparator can decode the declaration names. `Solution.lean` does not import `Challenge` and proves the exact same declaration types in namespace `Arxiv1906_10420`.
 
 ## 5. Mathematical Proof Architecture
 
@@ -75,15 +75,15 @@ Key supporting definitions and lemmas in `Solution.lean` (under `private` namesp
 lake build Challenge Solution
 lake env lean --stdin << 'EOF'
 import Solution
-#print axioms Arxiv.«1906.10420».cubic_counterexample
-#print axioms Arxiv.«1906.10420».conjecture_one
+#print axioms Arxiv1906_10420.cubic_counterexample
+#print axioms Arxiv1906_10420.conjecture_one
 EOF
 ```
 
 Expected axiom output:
 ```text
-'Arxiv.«1906.10420».cubic_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Arxiv.«1906.10420».conjecture_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arxiv1906_10420.cubic_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arxiv1906_10420.conjecture_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ## 7. Verification Status & Axiom Audit

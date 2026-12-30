@@ -61,7 +61,7 @@ end SimpleGraph
 
 open SimpleGraph
 
-namespace Arxiv.«1906.10420»
+namespace Arxiv1906_10420
 
 /-- Every finite $d$-regular graph has a dominating set of size at most its minimum
 maximal matching size. -/
@@ -80,4 +80,4 @@ theorem cubic_counterexample : ∃ G : SimpleGraph (Fin 50), G.Connected ∧ G.I
 theorem conjecture_one : ¬ (∀ d : ℕ, 1 ≤ d → DominationBound d) := by
   sorry
 
-end Arxiv.«1906.10420»
+end Arxiv1906_10420
