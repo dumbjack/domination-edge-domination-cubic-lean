@@ -1,0 +1,121 @@
+version: v0.4
+project:
+  name: "Domination vs. Edge Domination in Regular Graphs: 50-Vertex Cubic Counterexample (Lean 4 Formalization)"
+  description: >-
+    A self-contained Lean 4 formalization of Afrasyab's 50-vertex connected
+    cubic graph with domination number 16 and edge domination (saturation)
+    number 15, disproving Conjecture 1 of Baste, Fürst, Henning, Mohr, and
+    Rautenbach (arXiv:1906.10420).
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C69
+  - 05C70
+sources:
+- title: "A 50-Vertex Cubic Counterexample to the Domination-versus-Edge-Domination Conjecture"
+  authors:
+  - Koyar Afrasyab
+  location: "arXiv:2609.10783 (2026), Theorem 1; https://arxiv.org/abs/2609.10783"
+  type: paper
+  relationship: formalizes
+  note: >-
+    Proves Arxiv.«1906.10420».cubic_counterexample by exhibiting a 50-vertex
+    connected 3-regular formula-incidence graph G with domination number
+    γ(G) = 16 and edge domination (saturation) number γ_e(G) = 15, refuting
+    Conjecture 1 of Baste et al. already at degree 3. Our Lean formalization
+    proves γ(G) ≥ 16 via a compact 523-node binary branch-and-bound + integer
+    dual packing proof tree verified purely in the Lean 4 kernel without
+    native_decide.
+- title: "Domination versus edge domination"
+  authors:
+  - Julien Baste
+  - Maximilian Fürst
+  - Michael A. Henning
+  - Elena Mohr
+  - Dieter Rautenbach
+  location: "Discrete Applied Mathematics, Vol. 285 (2020), pp. 343-349; arXiv:1906.10420"
+  type: paper
+  relationship: cites
+  note: >-
+    Source of Conjecture 1 asserting γ(G) ≤ γ_e(G) for every d-regular graph
+    with d ≥ 1, disproved here by Arxiv.«1906.10420».conjecture_one.
+- title: "Domination versus edge domination in regular graphs of degree at least seven"
+  authors:
+  - Chakshu Gupta
+  location: "arXiv:2608.22498 (2026); https://arxiv.org/abs/2608.22498"
+  type: paper
+  relationship: cites
+  note: >-
+    Proves γ(G) ≤ γ_e(G) for all regular graphs of degree d ≥ 7 and for all
+    cubic graphs on at most 48 vertices, showing 50 is order-minimal among
+    cubic counterexamples.
+- title: google-deepmind/formal-conjectures (FormalConjectures/Arxiv/1906.10420/Domination.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/19dd774b02652d577ab04cda37736f19dd5acadc/FormalConjectures/Arxiv/1906.10420/Domination.lean
+  type: other
+  relationship: adapts
+  note: >-
+    Source of target statements: Arxiv.«1906.10420».cubic_counterexample and
+    Arxiv.«1906.10420».conjecture_one.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/19dd774b02652d577ab04cda37736f19dd5acadc/FormalConjectures/Arxiv/1906.10420/Domination.lean
+  relationship: adapts
+  note: >-
+    Adapted Arxiv.«1906.10420».cubic_counterexample and
+    Arxiv.«1906.10420».conjecture_one from upstream commit
+    19dd774b02652d577ab04cda37736f19dd5acadc.
+status:
+  scope: >-
+    Lean 4 formalization by Gemini Neon of
+    Arxiv.«1906.10420».cubic_counterexample and
+    Arxiv.«1906.10420».conjecture_one from google-deepmind/formal-conjectures
+    (0 sorry in Solution.lean; Challenge.lean intentionally retains the sorry
+    placeholders for comparator statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: >-
+    Hong Haomiao directed the project, established the research selection
+    criteria, coordinated the AI-assisted workflow, and maintains the
+    repository. Gemini Neon generated and refined the Lean formalization and
+    assisted with verification under human direction.
+review:
+  status: agent-reviewed
+  notes: >-
+    Mechanically checked via Lake build, standalone lean -o re-compilation,
+    axiom checks, and two-way upstream/pp.all alignment checks. No independent
+    human review of the mathematical proof is claimed.
+alignment:
+  namespace: Arxiv.«1906.10420»
+  statements:
+  - name: cubic_counterexample
+    status: exact
+    note: >-
+      Exact match verified against
+      FormalConjectures/Arxiv/1906.10420/Domination.lean at commit
+      19dd774b02652d577ab04cda37736f19dd5acadc.
+  - name: conjecture_one
+    status: exact
+    note: >-
+      Exact match verified against
+      FormalConjectures/Arxiv/1906.10420/Domination.lean at commit
+      19dd774b02652d577ab04cda37736f19dd5acadc.
